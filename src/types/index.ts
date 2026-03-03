@@ -1,3 +1,5 @@
+import { ReactNode } from "react";
+
 export interface Car {
   id: number;
   name: string;
@@ -8,8 +10,7 @@ export interface Car {
 }
 
 export interface Feature {
-  icon: string;
+  icon: ReactNode;
   title: string;
   description: string;
 }
-

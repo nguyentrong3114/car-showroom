@@ -1,20 +1,18 @@
 import Header from "@/components/Header";
-import Hero from "@/components/Hero";
-import FeaturedCars from "@/components/FeaturedCars";
-import Features from "@/components/Features";
-import CTA from "@/components/CTA";
+import VideoSection from "@/components/VideoSection";
+import CarShowcase from "@/components/CarShowcase";
+import DealersSection from "@/components/DealersSection";
+import NewsSection from "@/components/NewsSection";
 import Footer from "@/components/Footer";
-import { featuredCars } from "@/data/cars";
-import { features } from "@/data/features";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-background">
       <Header />
-      <Hero />
-      <FeaturedCars cars={featuredCars} />
-      <Features features={features} />
-      <CTA />
+      <VideoSection />
+      <CarShowcase />
+      <DealersSection />
+      <NewsSection />
       <Footer />
     </div>
   );
