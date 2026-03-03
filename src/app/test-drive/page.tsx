@@ -16,7 +16,13 @@ export default function TestDrivePage() {
             .then((res) => res.json())
             .then((json) => {
                 if (Array.isArray(json.data)) {
-                    const names = Array.from(new Set(json.data.map((c: any) => c.name).filter(Boolean)));
+                    const names = Array.from(
+                        new Set(
+                            (json.data as Array<{ name?: string }>)
+                                .map((c) => c.name || "")
+                                .filter((n): n is string => !!n)
+                        )
+                    );
                     setCarOptions(names);
                 }
             })
@@ -77,16 +83,14 @@ export default function TestDrivePage() {
                         <div>
                             <h2 className="text-xl font-bold text-neutral-900 mb-4">Tại sao nên lái thử?</h2>
                             {[
-                                { icon: "🎯", title: "Cảm nhận thực tế", desc: "Không có gì thay thế được cảm giác ngồi sau vô lăng và cảm nhận sức mạnh thực sự." },
-                                { icon: "🆓", title: "Hoàn toàn miễn phí", desc: "Chúng tôi không tính phí lái thử. Bạn không có bất kỳ nghĩa vụ mua hàng nào." },
-                                { icon: "👨‍💼", title: "Tư vấn chuyên sâu", desc: "Đội ngũ chuyên gia sẽ đồng hành, giải đáp mọi thắc mắc về xe bạn quan tâm." },
-                                { icon: "📍", title: "Tại showroom của bạn", desc: "Chúng tôi có thể sắp xếp lái thử tại nhiều địa điểm thuận tiện nhất cho bạn." },
-                            ].map((item) => (
-                                <div key={item.title} className="flex gap-3 p-4 bg-white rounded-xl border border-neutral-200 mb-3">
-                                    <span className="text-2xl">{item.icon}</span>
+                                "Cảm nhận thực tế",
+                                "Hoàn toàn miễn phí",
+                                "Tư vấn chuyên sâu",
+                                "Tại showroom của bạn",
+                            ].map((title) => (
+                                <div key={title} className="flex gap-3 p-4 bg-white rounded-xl border border-neutral-200 mb-3">
                                     <div>
-                                        <p className="font-semibold text-neutral-800 text-sm">{item.title}</p>
-                                        <p className="text-xs text-neutral-500 mt-0.5 leading-relaxed">{item.desc}</p>
+                                        <p className="font-semibold text-neutral-800 text-sm">{title}</p>
                                     </div>
                                 </div>
                             ))}

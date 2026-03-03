@@ -1,6 +1,6 @@
-import { Car } from "@/types";
+import { FeaturedCarCard } from "@/types";
 
-export const featuredCars: Car[] = [
+export const featuredCars: FeaturedCarCard[] = [
   {
     id: 1,
     name: "Mercedes-Benz S-Class",

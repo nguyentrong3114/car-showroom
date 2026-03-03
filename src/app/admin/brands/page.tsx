@@ -46,7 +46,7 @@ export default function AdminBrandsPage() {
         try {
             const res = await fetch(`/api/admin/brands/${id}`, { method: "DELETE" });
             if (res.ok) {
-                setBrands(brands.filter((b) => b._id !== id && b.id !== id));
+                setBrands(brands.filter((b) => b._id !== id));
             } else {
                 const json = await res.json().catch(() => ({}));
                 alert(json.error || "Lỗi xóa thương hiệu.");
@@ -119,10 +119,10 @@ export default function AdminBrandsPage() {
                                         </td>
                                         <td className="px-5 py-4">
                                             <div className="flex items-center gap-1.5 flex-wrap">
-                                                <Link href={`/admin/brands/${brand._id || brand.id}`} className="w-8 h-8 rounded-lg bg-blue-50 hover:bg-blue-100 flex items-center justify-center text-blue-500 transition-colors" title="Chỉnh sửa">
+                                                <Link href={`/admin/brands/${brand._id}`} className="w-8 h-8 rounded-lg bg-blue-50 hover:bg-blue-100 flex items-center justify-center text-blue-500 transition-colors" title="Chỉnh sửa">
                                                     <FaEdit className="text-xs" />
                                                 </Link>
-                                                <button onClick={() => handleDelete(brand._id || brand.id, brand.name)} className="w-8 h-8 rounded-lg bg-red-50 hover:bg-red-100 flex items-center justify-center text-red-500 transition-colors" title="Xóa">
+                                                <button onClick={() => handleDelete(brand._id, brand.name)} className="w-8 h-8 rounded-lg bg-red-50 hover:bg-red-100 flex items-center justify-center text-red-500 transition-colors" title="Xóa">
                                                     <FaTrash className="text-xs" />
                                                 </button>
                                             </div>

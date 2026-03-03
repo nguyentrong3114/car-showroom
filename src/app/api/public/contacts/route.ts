@@ -25,6 +25,7 @@ export async function POST(req: NextRequest) {
             phone: phone.trim(),
             subject: subject?.trim() || null,
             message: message.trim(),
+            isRead: false,
         });
 
         return created(

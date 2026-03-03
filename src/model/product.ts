@@ -179,7 +179,9 @@ carSchema.pre("validate", function (next) {
             .replace(/\s+/g, "-")
             .replace(/[^\w\-]+/g, "");
     }
-    next();
+    if (typeof next === "function") {
+        next();
+    }
 });
 
 /* =========================

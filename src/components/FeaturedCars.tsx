@@ -1,4 +1,4 @@
-import { Car } from "@/types";
+import { FeaturedCarCard } from "@/types";
 import CarCard from "./CarCard";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -6,7 +6,7 @@ import { FaArrowRight } from "react-icons/fa";
 import { HiSparkles } from "react-icons/hi2";
 
 interface FeaturedCarsProps {
-  cars: Car[];
+  cars: FeaturedCarCard[];
 }
 
 export default function FeaturedCars({ cars }: FeaturedCarsProps) {

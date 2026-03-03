@@ -1,4 +1,4 @@
-import { Car } from "@/types";
+import { FeaturedCarCard } from "@/types";
 import {
   Card,
   CardContent,
@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { FaGasPump, FaCalendarAlt, FaArrowRight } from "react-icons/fa";
 
 interface CarCardProps {
-  car: Car;
+  car: FeaturedCarCard;
 }
 
 export default function CarCard({ car }: CarCardProps) {
