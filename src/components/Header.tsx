@@ -415,7 +415,7 @@ export default function Header() {
                   <Button
                     variant="outline"
                     size="sm"
-                    className="hidden md:inline-flex text-xs font-medium ml-1"
+                    className="hidden md:inline-flex bg-transparent border-white/40 text-white/90 hover:bg-white/10 hover:text-white text-xs font-medium ml-1"
                     onClick={() => signOut({ callbackUrl: "/" })}
                   >
                     Đăng xuất
